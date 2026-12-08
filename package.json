@@ -30,6 +30,7 @@
   "files": [
     "dist",
     "README.md",
+    "README.en.md",
     "LICENSE"
   ],
   "main": "./dist/deckcore-grid.umd.cjs",

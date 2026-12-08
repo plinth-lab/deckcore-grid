@@ -1,44 +1,47 @@
 # @plinth-lab/deckcore-grid
 
-> **High-density Vue 3 Excel-grade Virtual Grid & 100k-Item Virtual Selectors (MIT License)**
+**简体中文** | [English](./README.en.md)
+
+> **磐台 DeckCore 开源 Vue 3 类 Excel 十万行虚拟网格与十万级虚拟选择器（MIT License）**
 >
-> Built for analytics consoles, UA/BI reporting, and high-volume admin tables: 30,000+ rows dual-column TypedArray sorting in ~23ms, drag cell selection with instant Sum/Avg/Min/Max status bar, header pin column freeze, and 100,000-option virtualized cascading dropdowns.
+> High-density Vue 3 Excel-grade Virtual Grid, Multi-Column TypedArray Sorter & 100k-Item Virtual Selectors.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5%2B-42b883.svg)](https://vuejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)](https://www.typescriptlang.org/)
 
-- **Website & Docs**: https://plinth-lab.com/
-- **100k-Row Live Sandbox**: https://ua.plinth-lab.com/
-- **Full-Stack Demo**: https://demo.plinth-lab.com/
-- **QQ Group**: `1134554599` · **Email**: `contact@plinth-lab.com`
+- **官网与在线文档**：https://plinth-lab.com/
+- **十万行实机在线压测**：https://ua.plinth-lab.com/
+- **全栈实机后台演示**：https://demo.plinth-lab.com/
+- **开源全家桶**：[deckcore-community](https://github.com/plinth-lab/deckcore-community) · [deckcore-ui](https://github.com/plinth-lab/deckcore-ui) · [deckcore-grid](https://github.com/plinth-lab/deckcore-grid) · [taskd](https://github.com/plinth-lab/taskd)
+- **技术交流 QQ 群**：`1134554599` · **商务邮箱**：`contact@plinth-lab.com`
 
 ---
 
-## Key Capabilities
+## 核心能力
 
-1. **`ExcelPreviewGrid`**:
-   - Virtualized rows & columns for tens of thousands of records;
-   - TypedArray-backed multi-column sorting (`sortExcelIndices` / `createExcelSortKeyCache`);
-   - Drag cell selection with Excel-like status bar aggregation (Count / Sum / Average / Min / Max) & TSV clipboard copy;
-   - Header pin icon column freeze + optional SheetJS `.xlsx` export.
-2. **`FdDataGrid` + `sortReportRowsMulti`**:
-   - Multi-column priority sorting with numeric/percent/date/multiline cell awareness;
-   - Sticky left/right frozen columns, interactive column width resizing, and pinned summary rows.
-3. **`FdVirtualSelect` & `FdVirtualTreeSelect`**:
-   - Smooth **100,000-option** virtual scrolling, pinned favorites, tag collapse, and 3-level tri-state group selection.
-4. **Multi-Container `WeakMap` Theme Engine**:
-   - 14 built-in light/dark presets with isolated DOM-container theming (`applyDeckCoreTheme`).
+1. **`ExcelPreviewGrid`（类 Excel 高密度虚拟网格）**：
+   - 行列双向虚拟滚动，轻松承载 3 万~10 万行报表数据；
+   - 基于 TypedArray 的多列复合排序引擎（`sortExcelIndices` / `createExcelSortKeyCache`，3 万行双列排序约 23ms）；
+   - 类 Excel 拖拽框选单元格，状态栏实时计算 **计数 / 求和 / 均值 / 最小 / 最大**，支持 TSV 剪贴板复制；
+   - 表头图钉一键冻结列，支持按需加载 SheetJS 导出 `.xlsx`。
+2. **`FdDataGrid` + `sortReportRowsMulti`（高密度报表网格与多列排序）**：
+   - 原生支持数字、百分比、日期、多行指标单元格的多列优先级排序；
+   - 左右粘性固定列、表头拖拽自定义列宽、置顶汇总行。
+3. **`FdVirtualSelect` & `FdVirtualTreeSelect`（十万级虚拟下拉与树形多选）**：
+   - 流畅渲染 **100,000 项** 下拉选项，支持常用项置顶、已选标签折叠与三级分组三态勾选。
+4. **`WeakMap` 多容器主题引擎**：
+   - 内置 14 套亮/暗预设主题，支持多容器局部主题隔离（`applyDeckCoreTheme`）。
 
 ---
 
-## Install
+## 快速安装
 
 ```bash
 npm install @plinth-lab/deckcore-grid vue reka-ui lucide-vue-next @tanstack/vue-virtual
 ```
 
-## Usage
+## 使用示例
 
 ```ts
 import '@plinth-lab/deckcore-grid/style.css'
@@ -54,12 +57,12 @@ applyDeckCoreTheme({ preset: 'robin-feather' })
 
 ---
 
-## Need Full Schema-Driven Reporting, Charts, AI Copilot & Multi-Tenant Admin?
+## 完整全栈底座与商业版本
 
-Check out **Plinth DeckCore** (PHP 7.2~8.5 + Vue 3 full-stack enterprise admin & reporting platform):
+需要**零前端代码 PHP 7.2~8.5 声明 Schema 即生成报表与后台**（含选区一键制图、AI 副驾驶异常诊断、受控 BI、飞书文档中心、多后台联邦 SSO 与行业现成套件）？
 
-- **Editions & Permanent Buyout Pricing**: https://plinth-lab.com/pricing
-- **Live Admin Demo**: https://demo.plinth-lab.com/
+- **版本对比与永久买断定价**：https://plinth-lab.com/pricing
+- **全栈实机演示**：https://demo.plinth-lab.com/
 
 ## License
 
