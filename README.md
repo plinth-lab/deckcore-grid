@@ -1,0 +1,66 @@
+# @plinth-lab/deckcore-grid
+
+> **High-density Vue 3 Excel-grade Virtual Grid & 100k-Item Virtual Selectors (MIT License)**
+>
+> Built for analytics consoles, UA/BI reporting, and high-volume admin tables: 30,000+ rows dual-column TypedArray sorting in ~23ms, drag cell selection with instant Sum/Avg/Min/Max status bar, header pin column freeze, and 100,000-option virtualized cascading dropdowns.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-amber.svg)](./LICENSE)
+[![Vue 3](https://img.shields.io/badge/Vue-3.5%2B-42b883.svg)](https://vuejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6.svg)](https://www.typescriptlang.org/)
+
+- **Website & Docs**: https://plinth-lab.com/
+- **100k-Row Live Sandbox**: https://ua.plinth-lab.com/
+- **Full-Stack Demo**: https://demo.plinth-lab.com/
+- **QQ Group**: `1134554599` · **Email**: `contact@plinth-lab.com`
+
+---
+
+## Key Capabilities
+
+1. **`ExcelPreviewGrid`**:
+   - Virtualized rows & columns for tens of thousands of records;
+   - TypedArray-backed multi-column sorting (`sortExcelIndices` / `createExcelSortKeyCache`);
+   - Drag cell selection with Excel-like status bar aggregation (Count / Sum / Average / Min / Max) & TSV clipboard copy;
+   - Header pin icon column freeze + optional SheetJS `.xlsx` export.
+2. **`FdDataGrid` + `sortReportRowsMulti`**:
+   - Multi-column priority sorting with numeric/percent/date/multiline cell awareness;
+   - Sticky left/right frozen columns, interactive column width resizing, and pinned summary rows.
+3. **`FdVirtualSelect` & `FdVirtualTreeSelect`**:
+   - Smooth **100,000-option** virtual scrolling, pinned favorites, tag collapse, and 3-level tri-state group selection.
+4. **Multi-Container `WeakMap` Theme Engine**:
+   - 14 built-in light/dark presets with isolated DOM-container theming (`applyDeckCoreTheme`).
+
+---
+
+## Install
+
+```bash
+npm install @plinth-lab/deckcore-grid vue reka-ui lucide-vue-next @tanstack/vue-virtual
+```
+
+## Usage
+
+```ts
+import '@plinth-lab/deckcore-grid/style.css'
+import {
+  ExcelPreviewGrid,
+  FdVirtualSelect,
+  sortReportRowsMulti,
+  applyDeckCoreTheme
+} from '@plinth-lab/deckcore-grid'
+
+applyDeckCoreTheme({ preset: 'robin-feather' })
+```
+
+---
+
+## Need Full Schema-Driven Reporting, Charts, AI Copilot & Multi-Tenant Admin?
+
+Check out **Plinth DeckCore** (PHP 7.2~8.5 + Vue 3 full-stack enterprise admin & reporting platform):
+
+- **Editions & Permanent Buyout Pricing**: https://plinth-lab.com/pricing
+- **Live Admin Demo**: https://demo.plinth-lab.com/
+
+## License
+
+[MIT](./LICENSE) © 2026 Plinth Lab (磐石工坊)
