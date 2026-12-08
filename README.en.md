@@ -64,6 +64,28 @@ Check out **Plinth DeckCore** (PHP 7.2~8.5 + Vue 3 full-stack enterprise admin &
 - **Editions & Permanent Buyout Pricing**: https://plinth-lab.com/pricing
 - **Live Admin Demo**: https://demo.plinth-lab.com/
 
+
+## Excel export setup
+
+Before the first Excel export, configure SheetJS once in your application entry:
+
+```ts
+import { configureExcelRuntimeLoader } from '@plinth-lab/deckcore-grid'
+
+// Install xlsx in your application; your bundler loads it only when exporting.
+configureExcelRuntimeLoader({ loader: () => import('xlsx') })
+```
+
+Alternatively, host the SheetJS browser bundle yourself (it must expose `window.XLSX`):
+
+```ts
+configureExcelRuntimeLoader({ scriptUrl: '/vendor/xlsx.full.min.js' })
+```
+
+The custom loader takes priority, then an existing `window.XLSX`, then `scriptUrl`.
+No vendor URL is assumed. Without a runtime, export shows a configuration error.
+Call the configuration function again to replace a runtime or retry with a new URL.
+
 ## License
 
 [MIT](./LICENSE) © 2026 Plinth Lab (磐石工坊)

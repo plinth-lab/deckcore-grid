@@ -1,3 +1,5 @@
+/** Configurable, lazy SheetJS loading for standalone grid consumers. */
+
 /** Minimal worksheet surface used by report export. */
 export interface ExcelRuntimeSheet {
   [key: string]: unknown
@@ -9,7 +11,7 @@ export interface ExcelRuntimeWorkbook {
   Sheets: Record<string, ExcelRuntimeSheet>
 }
 
-/** Minimal SheetJS global contract kept outside the initial runtime bundle. */
+/** SheetJS contract required by the grid's XLSX exporter. */
 export interface ExcelRuntime {
   utils: {
     aoa_to_sheet: (rows: unknown[][]) => ExcelRuntimeSheet
@@ -26,105 +28,126 @@ export interface ExcelRuntime {
   ) => ArrayBuffer
 }
 
+/** Return the SheetJS module itself (or its default export) from your loader. */
+export type ExcelRuntimeLoader = () => ExcelRuntime | Promise<ExcelRuntime>
+
+/** The custom loader takes priority over scriptUrl; otherwise window.XLSX is reused. */
+export interface ExcelRuntimeLoaderConfig {
+  loader?: ExcelRuntimeLoader
+  scriptUrl?: string
+}
+
 declare global {
   interface Window {
     XLSX?: ExcelRuntime
   }
 }
 
-const EXCEL_ASSET_PATH = '/static/flowdesk/vendor/xlsx.min.js'
 const EXCEL_LOAD_TIMEOUT_MS = 10_000
+let configuration: ExcelRuntimeLoaderConfig = {}
 let runtimePromise: Promise<ExcelRuntime> | null = null
 
-/** Deduplicate versioned SheetJS loading and keep Excel code out of the first screen. */
+/** Configure once before exporting; calling again resets the cached runtime. */
+export function configureExcelRuntimeLoader(config: ExcelRuntimeLoaderConfig = {}): void {
+  configuration = { ...config }
+  runtimePromise = null
+}
+
+/** Load and validate SheetJS, sharing in-flight requests and allowing retry on failure. */
 export function loadExcelRuntime(): Promise<ExcelRuntime> {
-  if (typeof window === 'undefined' || typeof document === 'undefined') {
-    return Promise.reject(new Error('Excel runtime requires a browser environment'))
-  }
-  if (window.XLSX) {
-    return Promise.resolve(window.XLSX)
-  }
   if (!runtimePromise) {
-    runtimePromise = startRuntime().catch((error) => {
-      runtimePromise = null
-      throw error
+    const config = { ...configuration }
+    const pending = Promise.resolve().then(async () => {
+      if (config.loader) {
+        return validateRuntime(await config.loader())
+      }
+      if (typeof window === 'undefined' || typeof document === 'undefined') {
+        throw new Error('Excel export requires a browser or a configured custom loader.')
+      }
+      if (window.XLSX) {
+        return validateRuntime(window.XLSX)
+      }
+      if (!config.scriptUrl?.trim()) {
+        throw new Error(
+          'Excel export is not configured. Call configureExcelRuntimeLoader({ loader: () => import("xlsx") }) ' +
+          'or configureExcelRuntimeLoader({ scriptUrl: "/vendor/xlsx.full.min.js" }) before exporting.'
+        )
+      }
+      return startScriptRuntime(config.scriptUrl)
+    })
+    runtimePromise = pending
+    // An older failed load must not clear a newer configuration's cached promise.
+    void pending.catch(() => {
+      if (runtimePromise === pending) {
+        runtimePromise = null
+      }
     })
   }
   return runtimePromise
 }
 
-function startRuntime(): Promise<ExcelRuntime> {
-  const assetSource = versionedExcelAssetUrl()
-  const existing = findRuntimeScript(assetSource)
+function validateRuntime(value: unknown): ExcelRuntime {
+  const runtime = value as ExcelRuntime | undefined
+  if (
+    typeof runtime?.write !== 'function' ||
+    typeof runtime?.utils?.aoa_to_sheet !== 'function' ||
+    typeof runtime?.utils?.book_new !== 'function' ||
+    typeof runtime?.utils?.book_append_sheet !== 'function'
+  ) {
+    throw new Error('Invalid Excel runtime. Supply SheetJS/XLSX with write and worksheet utilities.')
+  }
+  return runtime
+}
+
+const failedHostScripts = new WeakSet<HTMLScriptElement>()
+
+function startScriptRuntime(scriptUrl: string): Promise<ExcelRuntime> {
+  const assetSource = new URL(scriptUrl, window.location.href)
+  // Script configuration is trusted application code; reject non-network schemes.
+  if (!['http:', 'https:'].includes(assetSource.protocol)) {
+    return Promise.reject(new Error('Excel scriptUrl must use HTTP or HTTPS.'))
+  }
+  const existing = Array.from(document.scripts).find(
+    (entry) => entry.src === assetSource.href && !failedHostScripts.has(entry)
+  )
   const script = existing || document.createElement('script')
 
   return new Promise((resolve, reject) => {
-    let timeoutId: number | null = null
     const cleanup = () => {
       script.removeEventListener('load', handleLoad)
       script.removeEventListener('error', handleError)
-      if (timeoutId !== null) {
-        window.clearTimeout(timeoutId)
-        timeoutId = null
-      }
+      window.clearTimeout(timeoutId)
     }
-    const fail = (message: string) => {
+    const fail = (error: Error) => {
       cleanup()
-      script.remove()
-      reject(new Error(message))
+      // Only remove elements this loader owns; mark failed host scripts so retries load a fresh tag.
+      if (!existing) {
+        script.remove()
+      } else {
+        failedHostScripts.add(existing)
+      }
+      reject(error)
     }
     const handleLoad = () => {
-      if (!window.XLSX) {
-        fail('Excel runtime loaded without exposing window.XLSX')
-        return
+      try {
+        const runtime = validateRuntime(window.XLSX)
+        cleanup()
+        resolve(runtime)
+      } catch (error) {
+        fail(error instanceof Error ? error : new Error(String(error)))
       }
-      cleanup()
-      resolve(window.XLSX)
     }
-    const handleError = () => fail(`Failed to load Excel runtime: ${assetSource}`)
-
-    script.addEventListener('load', handleLoad)
-    script.addEventListener('error', handleError)
-    timeoutId = window.setTimeout(
-      () => fail(`Excel runtime timed out: ${assetSource}`),
+    const handleError = () => fail(new Error(`Failed to load Excel runtime: ${assetSource.href}. Check scriptUrl and network access.`))
+    const timeoutId = window.setTimeout(
+      () => fail(new Error(`Excel runtime timed out: ${assetSource.href}. Check scriptUrl and retry.`)),
       EXCEL_LOAD_TIMEOUT_MS
     )
+    script.addEventListener('load', handleLoad)
+    script.addEventListener('error', handleError)
     if (!existing) {
       script.async = true
-      script.dataset.flowdeskRuntime = 'excel'
-      script.src = assetSource
+      script.src = assetSource.href
       document.head.appendChild(script)
     }
   })
-}
-
-function versionedExcelAssetUrl() {
-  const version = readFlowDeskAssetVersion()
-  return version
-    ? `${EXCEL_ASSET_PATH}?v=${encodeURIComponent(version)}`
-    : EXCEL_ASSET_PATH
-}
-
-function readFlowDeskAssetVersion() {
-  const scripts = Array.from(document.scripts).reverse()
-  for (const script of scripts) {
-    const source = script.getAttribute('src') || ''
-    if (!source) {
-      continue
-    }
-    try {
-      const url = new URL(source, window.location.href)
-      if (url.pathname.endsWith('/static/flowdesk/flowdesk.umd.js')) {
-        return url.searchParams.get('v') || ''
-      }
-    } catch (error) {
-      // Ignore malformed unrelated script URLs.
-    }
-  }
-  return ''
-}
-
-function findRuntimeScript(assetSource: string) {
-  const expected = new URL(assetSource, window.location.href).href
-  return Array.from(document.scripts).find((script) => script.src === expected)
 }

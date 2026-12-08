@@ -45,3 +45,13 @@ export {
   type FlowDeskThemePreset as DeckCoreThemePreset,
   type DeckCoreThemePresetDefinition
 } from './theme'
+
+export {
+  configureExcelRuntimeLoader,
+  loadExcelRuntime,
+  type ExcelRuntime,
+  type ExcelRuntimeSheet,
+  type ExcelRuntimeWorkbook,
+  type ExcelRuntimeLoader,
+  type ExcelRuntimeLoaderConfig
+} from './services/excelRuntimeLoader'

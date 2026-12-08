@@ -43,16 +43,46 @@ npm install @plinth-lab/deckcore-grid vue reka-ui lucide-vue-next @tanstack/vue-
 
 ## 使用示例
 
-```ts
+```vue
+<script setup lang="ts">
 import '@plinth-lab/deckcore-grid/style.css'
 import {
   ExcelPreviewGrid,
-  FdVirtualSelect,
   sortReportRowsMulti,
   applyDeckCoreTheme
 } from '@plinth-lab/deckcore-grid'
 
+// 与 @plinth-lab/deckcore-ui 共享同一主题运行时，双包并存自动同步
 applyDeckCoreTheme({ preset: 'robin-feather' })
+
+// ExcelPreviewGrid 接收列标题数组（string[]）与二维数据行（unknown[][]）
+const columns = ['ID', '渠道', '消耗 ($)', 'ROI']
+const rows = [
+  [1, 'Meta', 1280.5, '142.3%'],
+  [2, 'Google', 960.0, '118.6%'],
+  [3, 'TikTok', 745.2, '135.0%']
+]
+
+// 多列排序规则对象采用 { column: { prop, type }, order }
+const sorted = sortReportRowsMulti(
+  [
+    { id: 1, cost: 1280.5, date: '2026-12-08' },
+    { id: 2, cost: 960.0, date: '2026-12-09' }
+  ],
+  [{ column: { prop: 'cost', type: 'number' }, order: 'desc' }]
+)
+</script>
+
+<template>
+  <div style="height: 420px;">
+    <ExcelPreviewGrid
+      :columns="columns"
+      :rows="rows"
+      :total-rows="rows.length"
+      export-filename="channel-report"
+    />
+  </div>
+</template>
 ```
 
 ---
@@ -63,6 +93,27 @@ applyDeckCoreTheme({ preset: 'robin-feather' })
 
 - **版本对比与永久买断定价**：https://plinth-lab.com/pricing
 - **全栈实机演示**：https://demo.plinth-lab.com/
+
+
+## Excel 导出最小配置
+
+首次导出前，在应用入口配置一次 SheetJS：
+
+```ts
+import { configureExcelRuntimeLoader } from '@plinth-lab/deckcore-grid'
+
+// 在应用中安装 xlsx；打包器将在导出时按需加载。
+configureExcelRuntimeLoader({ loader: () => import('xlsx') })
+```
+
+也可以自行托管 SheetJS 浏览器脚本（须提供 `window.XLSX`）：
+
+```ts
+configureExcelRuntimeLoader({ scriptUrl: '/vendor/xlsx.full.min.js' })
+```
+
+优先使用自定义 loader，其次复用已有的 `window.XLSX`，最后加载 `scriptUrl`。
+不再假定任何主站路径；未配置时会显示可操作的配置错误。重新调用配置函数可替换运行库或使用新地址重试。
 
 ## License
 
