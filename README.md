@@ -63,14 +63,14 @@ const rows = [
   [3, 'TikTok', 745.2, '135.0%']
 ]
 
-// 多列排序规则对象采用 { column: { prop, type }, order }
+// 多列排序规则对象采用 ResolvedReportSortRule：{ column: { key, title, type }, order }
 const sorted = sortReportRowsMulti(
   [
-    { id: 1, cost: 1280.5, date: '2026-12-08' },
-    { id: 2, cost: 960.0, date: '2026-12-09' }
+    { id: 2, cost: 960.0, date: '2026-12-09' },
+    { id: 1, cost: 1280.5, date: '2026-12-08' }
   ],
-  [{ column: { prop: 'cost', type: 'number' }, order: 'desc' }]
-)
+  [{ column: { key: 'cost', title: '消耗 ($)', type: 'number' }, order: 'desc' }]
+) // sorted[0].id === 1
 </script>
 
 <template>
