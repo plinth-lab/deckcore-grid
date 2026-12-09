@@ -1,6 +1,6 @@
 {
   "name": "@plinth-lab/deckcore-grid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "High-density Vue 3 Excel-grade 100k-row Virtual Grid, Multi-Column TypedArray Sorter, and 100k-item Virtual Selectors (MIT)",
   "license": "MIT",
   "author": "Plinth Lab (磐石工坊) <contact@plinth-lab.com>",
@@ -75,11 +75,21 @@
     "@codemirror/lang-sql": "^6.0.0"
   },
   "peerDependenciesMeta": {
-    "codemirror": { "optional": true },
-    "@codemirror/state": { "optional": true },
-    "@codemirror/view": { "optional": true },
-    "@codemirror/language": { "optional": true },
-    "@codemirror/lang-sql": { "optional": true }
+    "codemirror": {
+      "optional": true
+    },
+    "@codemirror/state": {
+      "optional": true
+    },
+    "@codemirror/view": {
+      "optional": true
+    },
+    "@codemirror/language": {
+      "optional": true
+    },
+    "@codemirror/lang-sql": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@codemirror/lang-sql": "^6.8.0",
