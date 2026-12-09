@@ -1,6 +1,6 @@
 {
   "name": "@plinth-lab/deckcore-grid",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "High-density Vue 3 Excel-grade 100k-row Virtual Grid, Multi-Column TypedArray Sorter, and 100k-item Virtual Selectors (MIT)",
   "license": "MIT",
   "author": "Plinth Lab (磐石工坊) <contact@plinth-lab.com>",

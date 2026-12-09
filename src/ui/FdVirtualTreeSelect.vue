@@ -493,6 +493,7 @@ const contentStyle = computed<CSSProperties>(() => {
           popperClass
         )"
         :style="contentStyle"
+        @fd-option-selected="!multiple && handleOpenChange(false)"
       >
         <div v-if="$slots.header" ref="contentHeaderRef" class="border-0 border-b border-solid border-[var(--fd-border-subtle)] px-3 py-0.5">
           <slot name="header" />

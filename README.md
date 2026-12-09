@@ -43,46 +43,16 @@ npm install @plinth-lab/deckcore-grid vue reka-ui @lucide/vue @tanstack/vue-virt
 
 ## 使用示例
 
-```vue
-<script setup lang="ts">
+```ts
 import '@plinth-lab/deckcore-grid/style.css'
 import {
   ExcelPreviewGrid,
+  FdVirtualSelect,
   sortReportRowsMulti,
   applyDeckCoreTheme
 } from '@plinth-lab/deckcore-grid'
 
-// 与 @plinth-lab/deckcore-ui 共享同一主题运行时，双包并存自动同步
 applyDeckCoreTheme({ preset: 'robin-feather' })
-
-// ExcelPreviewGrid 接收列标题数组（string[]）与二维数据行（unknown[][]）
-const columns = ['ID', '渠道', '消耗 ($)', 'ROI']
-const rows = [
-  [1, 'Meta', 1280.5, '142.3%'],
-  [2, 'Google', 960.0, '118.6%'],
-  [3, 'TikTok', 745.2, '135.0%']
-]
-
-// 多列排序规则对象采用 ResolvedReportSortRule：{ column: { key, title, type }, order }
-const sorted = sortReportRowsMulti(
-  [
-    { id: 2, cost: 960.0, date: '2026-12-09' },
-    { id: 1, cost: 1280.5, date: '2026-12-08' }
-  ],
-  [{ column: { key: 'cost', title: '消耗 ($)', type: 'number' }, order: 'desc' }]
-) // sorted[0].id === 1
-</script>
-
-<template>
-  <div style="height: 420px;">
-    <ExcelPreviewGrid
-      :columns="columns"
-      :rows="rows"
-      :total-rows="rows.length"
-      export-filename="channel-report"
-    />
-  </div>
-</template>
 ```
 
 ---
