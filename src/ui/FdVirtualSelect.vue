@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, useAttrs, watch, type CSSProperties } from 'vue'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
 import { useVirtualizer } from '@tanstack/vue-virtual'
-import { Check, ChevronDown, Loader2, Search, X } from 'lucide-vue-next'
+import { Check, ChevronDown, Loader2, Search, X } from '@lucide/vue'
 import { cn } from './lib/utils'
 import { useFdOverlayLayer } from './lib/overlayLayer'
 

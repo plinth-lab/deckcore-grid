@@ -19,7 +19,7 @@ export default defineConfig({
       external: [
         'vue',
         'reka-ui',
-        'lucide-vue-next',
+        '@lucide/vue',
         '@tanstack/vue-virtual',
         'codemirror',
         '@codemirror/state',
@@ -31,7 +31,7 @@ export default defineConfig({
         globals: {
           vue: 'Vue',
           'reka-ui': 'RekaUI',
-          'lucide-vue-next': 'LucideVueNext',
+          '@lucide/vue': 'LucideVue',
           '@tanstack/vue-virtual': 'TanStackVueVirtual'
         }
       }

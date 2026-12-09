@@ -1,0 +1,1171 @@
+{
+  "schemaVersion": "1.0.0",
+  "package": "@plinth-lab/deckcore-grid",
+  "version": "0.1.0",
+  "install": "npm install @plinth-lab/deckcore-grid vue reka-ui @lucide/vue @tanstack/vue-virtual",
+  "styleImport": "import '@plinth-lab/deckcore-grid/style.css'",
+  "componentCount": 4,
+  "components": [
+    {
+      "name": "ExcelPreviewGrid",
+      "file": "packages/vue-runtime/src/components/excel/ExcelPreviewGrid.vue",
+      "packages": [
+        "@plinth-lab/deckcore-grid"
+      ],
+      "description": "类 Excel 高密度双向虚拟滚动网格，支持 3 万~10 万行预览、多列排序、列筛选、图钉冻结、拖拽选区统计与 SheetJS 导出。",
+      "props": [
+        {
+          "name": "columns",
+          "type": "readonly string[]",
+          "required": true
+        },
+        {
+          "name": "rows",
+          "type": "readonly (readonly unknown[])[]",
+          "required": true
+        },
+        {
+          "name": "totalRows",
+          "type": "number",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "truncated",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "exportFilename",
+          "type": "string",
+          "required": false,
+          "default": "'数据预览导出'"
+        },
+        {
+          "name": "downloadOriginal",
+          "type": "() => void | Promise<void>",
+          "required": false
+        },
+        {
+          "name": "filterPortalTo",
+          "type": "string | HTMLElement",
+          "required": false,
+          "description": "Optional portal override for hosts with a dedicated overlay mount."
+        }
+      ],
+      "emits": [],
+      "slots": [
+        {
+          "name": "row-count"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdDataGrid",
+      "file": "packages/vue-runtime/src/ui/FdDataGrid.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui",
+        "@plinth-lab/deckcore-grid"
+      ],
+      "description": "高密度企业数据网格，支持虚拟行渲染、左右粘性固定列、表头拖拽调宽、多列排序与汇总行。",
+      "props": [
+        {
+          "name": "columns",
+          "type": "FdDataGridColumn[]",
+          "required": true
+        },
+        {
+          "name": "data",
+          "type": "Array<Record<string, unknown>>",
+          "required": true
+        },
+        {
+          "name": "fixedData",
+          "type": "Array<Record<string, unknown>>",
+          "required": false
+        },
+        {
+          "name": "rowKey",
+          "type": "string | ((row: Record<string, unknown>, index: number) => string | number)",
+          "required": false,
+          "default": "'id'"
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "required": false,
+          "default": "36"
+        },
+        {
+          "name": "headerHeight",
+          "type": "number",
+          "required": false,
+          "default": "36"
+        },
+        {
+          "name": "estimatedRowHeight",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "rowClass",
+          "type": "(params: { rowData: Record<string, unknown>; rowIndex: number }) => string",
+          "required": false
+        },
+        {
+          "name": "rowEventHandlers",
+          "type": "Record<string, (params: { rowData: Record<string, unknown>; rowIndex: number; event: Event }) => void>",
+          "required": false
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "default": "'暂无数据'"
+        }
+      ],
+      "emits": [
+        {
+          "name": "scroll",
+          "payload": "[payload: { scrollLeft: number; scrollTop: number; target: HTMLElement }]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "empty"
+        }
+      ],
+      "exportedTypes": [
+        "FdDataGridColumn"
+      ]
+    },
+    {
+      "name": "FdVirtualSelect",
+      "file": "packages/vue-runtime/src/ui/FdVirtualSelect.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui",
+        "@plinth-lab/deckcore-grid"
+      ],
+      "description": "十万级虚拟滚动下拉选择器，支持单/多选、标签折叠、远程搜索与自定义过滤。",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "options",
+          "type": "FdVirtualSelectOption[]",
+          "required": false,
+          "default": "() => []"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "filterMethod",
+          "type": "(query: string) => void",
+          "required": false
+        },
+        {
+          "name": "remote",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "remoteMethod",
+          "type": "(query: string) => void",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "collapseTags",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "maxCollapseTags",
+          "type": "number",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "allowCreate",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "itemHeight",
+          "type": "number",
+          "required": false,
+          "default": "30"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'请选择'"
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "default": "'暂无匹配选项'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "popperClass",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "popperStyle",
+          "type": "string | CSSProperties",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        }
+      ],
+      "emits": [
+        {
+          "name": "update:modelValue",
+          "payload": "[value: unknown]"
+        },
+        {
+          "name": "change",
+          "payload": "[value: unknown]"
+        },
+        {
+          "name": "visible-change",
+          "payload": "[visible: boolean]"
+        },
+        {
+          "name": "clear",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "tag"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "default",
+          "scopedProps": [
+            "item"
+          ]
+        }
+      ],
+      "exportedTypes": [
+        "FdVirtualSelectOption"
+      ]
+    },
+    {
+      "name": "FdVirtualTreeSelect",
+      "file": "packages/vue-runtime/src/ui/FdVirtualTreeSelect.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui",
+        "@plinth-lab/deckcore-grid"
+      ],
+      "description": "十万级虚拟滚动树形选择器，支持三级分组、三态勾选、懒展开与标签折叠。",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "data",
+          "type": "ReadonlyArray<any>",
+          "required": false,
+          "default": "() => []"
+        },
+        {
+          "name": "props",
+          "type": "FdTreePropsMap | Record<string, unknown> | any",
+          "required": false
+        },
+        {
+          "name": "nodeKey",
+          "type": "string",
+          "required": false,
+          "default": "'value'"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "showCheckbox",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "checkStrictly",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "collapseTags",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "maxCollapseTags",
+          "type": "number",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "defaultExpandAll",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "defaultExpandedKeys",
+          "type": "ReadonlyArray<string | number>",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'请选择'"
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "default": "'暂无匹配项'"
+        },
+        {
+          "name": "itemHeight",
+          "type": "number",
+          "required": false,
+          "default": "30"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "popperClass",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "popperStyle",
+          "type": "string | CSSProperties",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        }
+      ],
+      "emits": [
+        {
+          "name": "update:modelValue",
+          "payload": "[value: unknown]"
+        },
+        {
+          "name": "change",
+          "payload": "[value: unknown]"
+        },
+        {
+          "name": "visible-change",
+          "payload": "[visible: boolean]"
+        },
+        {
+          "name": "clear",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "tag"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "default",
+          "scopedProps": [
+            "node",
+            "data"
+          ]
+        }
+      ],
+      "exportedTypes": [
+        "FdTreePropsMap"
+      ]
+    }
+  ],
+  "apis": {
+    "sorting": [
+      {
+        "source": "./services/excelPreviewSort",
+        "exports": [
+          "sortExcelIndices",
+          "createExcelSortKeyCache"
+        ],
+        "types": [
+          "ExcelSortRule"
+        ]
+      },
+      {
+        "source": "./services/reportRowSort",
+        "exports": [
+          "createReportRowSortPlan",
+          "createMultiReportRowSortPlan",
+          "sortReportRows",
+          "sortReportRowsMulti",
+          "compareReportRows",
+          "prepareReportSortKey"
+        ],
+        "types": [
+          "ReportSortRule",
+          "ResolvedReportSortRule",
+          "PreparedReportSortKey"
+        ]
+      }
+    ],
+    "excelLoader": [
+      {
+        "source": "./services/excelRuntimeLoader",
+        "exports": [
+          "configureExcelRuntimeLoader",
+          "loadExcelRuntime"
+        ],
+        "types": [
+          "ExcelRuntime",
+          "ExcelRuntimeSheet",
+          "ExcelRuntimeWorkbook",
+          "ExcelRuntimeLoader",
+          "ExcelRuntimeLoaderConfig"
+        ]
+      }
+    ],
+    "theme": [
+      {
+        "source": "./theme",
+        "exports": [
+          "applyFlowDeskTheme",
+          "applyDeckCoreTheme",
+          "getFlowDeskThemeState",
+          "getFlowDeskContainerThemeState",
+          "registerThemePreset",
+          "unregisterThemePreset",
+          "listThemePresets",
+          "themePresets"
+        ],
+        "types": [
+          "FlowDeskThemeConfig",
+          "DeckCoreThemeConfig",
+          "FlowDeskThemePreset",
+          "DeckCoreThemePreset",
+          "DeckCoreThemePresetDefinition"
+        ]
+      }
+    ]
+  },
+  "themes": {
+    "presets": [
+      {
+        "value": "light",
+        "label": "清雅青瓷",
+        "description": "默认亮色 · 经典深栏 + 清新碧青",
+        "mode": "light",
+        "defaultPrimary": "#0f766e",
+        "swatches": [
+          "#f2f5f5",
+          "#ffffff",
+          "#20222a",
+          "#0f766e"
+        ]
+      },
+      {
+        "value": "slate-pro",
+        "label": "极简商务",
+        "description": "浅灰白侧栏 · 沉稳钢蓝",
+        "mode": "light",
+        "defaultPrimary": "#3b5b8a",
+        "swatches": [
+          "#eef1f5",
+          "#ffffff",
+          "#f8fafc",
+          "#3b5b8a"
+        ]
+      },
+      {
+        "value": "warm-ivory",
+        "label": "暖纸雅韵",
+        "description": "暖白纸感 · 琥珀陶土",
+        "mode": "light",
+        "defaultPrimary": "#b45309",
+        "swatches": [
+          "#f2efe8",
+          "#fffdfa",
+          "#f1ede4",
+          "#b45309"
+        ]
+      },
+      {
+        "value": "mint-breeze",
+        "label": "薄荷森系",
+        "description": "清新护眼浅绿 · 墨松侧栏",
+        "mode": "light",
+        "defaultPrimary": "#047857",
+        "swatches": [
+          "#eef5f1",
+          "#fcfffd",
+          "#122922",
+          "#047857"
+        ]
+      },
+      {
+        "value": "aurora-glass",
+        "label": "冰川天青",
+        "description": "清透浅蓝底色 · 冰川海蓝点缀",
+        "mode": "light",
+        "defaultPrimary": "#0369a1",
+        "swatches": [
+          "#edf4fb",
+          "#fafdff",
+          "#f1f7fd",
+          "#0369a1"
+        ],
+        "auraSwatches": [
+          "#38bdf8",
+          "#818cf8"
+        ]
+      },
+      {
+        "value": "crystal-mist",
+        "label": "雾紫曜石",
+        "description": "淡雅浅紫底色 · 曜石深栏",
+        "mode": "light",
+        "defaultPrimary": "#4f46e5",
+        "swatches": [
+          "#f1f2f9",
+          "#fcfcff",
+          "#18192b",
+          "#4f46e5"
+        ],
+        "auraSwatches": [
+          "#818cf8",
+          "#f472b6"
+        ]
+      },
+      {
+        "value": "robin-feather",
+        "label": "羽白星紫",
+        "description": "羽白珍珠底 · 柔雾星紫与香槟金",
+        "mode": "light",
+        "defaultPrimary": "#7c3aed",
+        "swatches": [
+          "#faf8ff",
+          "#ffffff",
+          "#1e1b4b",
+          "#7c3aed"
+        ],
+        "auraSwatches": [
+          "#a78bfa",
+          "#eab308"
+        ]
+      },
+      {
+        "value": "dark",
+        "label": "深邃暗夜",
+        "description": "默认暗黑 · 深海灰蓝 + 荧光青",
+        "mode": "dark",
+        "defaultPrimary": "#14b8a6",
+        "swatches": [
+          "#0c121c",
+          "#141d2b",
+          "#0c1322",
+          "#14b8a6"
+        ]
+      },
+      {
+        "value": "midnight-indigo",
+        "label": "午夜靛蓝",
+        "description": "墨靛底色 · 柔和紫蓝点缀",
+        "mode": "dark",
+        "defaultPrimary": "#818cf8",
+        "swatches": [
+          "#0c0e19",
+          "#14182a",
+          "#0c0f1c",
+          "#818cf8"
+        ]
+      },
+      {
+        "value": "obsidian-gold",
+        "label": "黑曜琥珀",
+        "description": "高端炭黑 · 暖金琥珀质感",
+        "mode": "dark",
+        "defaultPrimary": "#f59e0b",
+        "swatches": [
+          "#101012",
+          "#1a1a1e",
+          "#101013",
+          "#f59e0b"
+        ]
+      },
+      {
+        "value": "nord-frost",
+        "label": "北欧极光",
+        "description": "深邃极夜蓝黑 · 冰川青点缀",
+        "mode": "dark",
+        "defaultPrimary": "#88c0d0",
+        "swatches": [
+          "#111722",
+          "#17202e",
+          "#0e141f",
+          "#88c0d0"
+        ],
+        "auraSwatches": [
+          "#38bdf8",
+          "#818cf8"
+        ]
+      },
+      {
+        "value": "neon-glass",
+        "label": "霓虹暗夜",
+        "description": "赛博深海蓝黑 · 霓虹电青",
+        "mode": "dark",
+        "defaultPrimary": "#38bdf8",
+        "swatches": [
+          "#070a14",
+          "#0f1629",
+          "#0a0f1f",
+          "#38bdf8"
+        ],
+        "auraSwatches": [
+          "#06b6d4",
+          "#a855f7"
+        ]
+      },
+      {
+        "value": "velvet-aurora",
+        "label": "星云极光",
+        "description": "深空星云紫黑 · 极光翠绿",
+        "mode": "dark",
+        "defaultPrimary": "#34d399",
+        "swatches": [
+          "#0b0917",
+          "#141126",
+          "#0f0c1d",
+          "#34d399"
+        ],
+        "auraSwatches": [
+          "#10b981",
+          "#8b5cf6"
+        ]
+      },
+      {
+        "value": "robin-night",
+        "label": "夜幕星穹",
+        "description": "夜幕靛蓝底 · 柔紫星光与香槟金",
+        "mode": "dark",
+        "defaultPrimary": "#c084fc",
+        "swatches": [
+          "#0f0d24",
+          "#161433",
+          "#120f2b",
+          "#c084fc"
+        ],
+        "auraSwatches": [
+          "#a855f7",
+          "#facc15"
+        ]
+      }
+    ],
+    "tokens": {
+      "bg": [
+        {
+          "name": "--fd-bg-canvas",
+          "defaultValue": "#f2f5f5"
+        },
+        {
+          "name": "--fd-bg-surface",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-bg-subtle",
+          "defaultValue": "#f6f8f8"
+        },
+        {
+          "name": "--fd-bg-elevated",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-bg-overlay",
+          "defaultValue": "rgba(15, 23, 42, 0.45)"
+        }
+      ],
+      "text": [
+        {
+          "name": "--fd-text-primary",
+          "defaultValue": "#303133"
+        },
+        {
+          "name": "--fd-text-secondary",
+          "defaultValue": "#606266"
+        },
+        {
+          "name": "--fd-text-muted",
+          "defaultValue": "#606875"
+        },
+        {
+          "name": "--fd-text-placeholder",
+          "defaultValue": "#737985"
+        },
+        {
+          "name": "--fd-text-inverse",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-text-sm",
+          "defaultValue": "13px"
+        },
+        {
+          "name": "--fd-text-body",
+          "defaultValue": "14px"
+        },
+        {
+          "name": "--fd-text-heading",
+          "defaultValue": "16px"
+        },
+        {
+          "name": "--fd-text-title",
+          "defaultValue": "18px"
+        }
+      ],
+      "border": [
+        {
+          "name": "--fd-border-subtle",
+          "defaultValue": "#e1e7e7"
+        },
+        {
+          "name": "--fd-border-default",
+          "defaultValue": "#cbd5d6"
+        },
+        {
+          "name": "--fd-border-strong",
+          "defaultValue": "#a3b3b5"
+        }
+      ],
+      "primary": [
+        {
+          "name": "--fd-primary",
+          "defaultValue": "#0f766e"
+        },
+        {
+          "name": "--fd-primary-hover",
+          "defaultValue": "#0d6962"
+        },
+        {
+          "name": "--fd-primary-active",
+          "defaultValue": "#0b5b55"
+        },
+        {
+          "name": "--fd-primary-soft",
+          "defaultValue": "rgba(15, 118, 110, 0.11)"
+        },
+        {
+          "name": "--fd-primary-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-focus-ring",
+          "defaultValue": "0 0 0 3px rgba(15, 118, 110, 0.15)"
+        },
+        {
+          "name": "--fd-primary-weak",
+          "defaultValue": "#f0fdfa"
+        }
+      ],
+      "status": [
+        {
+          "name": "--fd-success",
+          "defaultValue": "#15803d"
+        },
+        {
+          "name": "--fd-success-soft",
+          "defaultValue": "rgba(21, 128, 61, 0.12)"
+        },
+        {
+          "name": "--fd-success-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-success-text",
+          "defaultValue": "#166534"
+        },
+        {
+          "name": "--fd-warning",
+          "defaultValue": "#b45309"
+        },
+        {
+          "name": "--fd-warning-soft",
+          "defaultValue": "rgba(180, 83, 9, 0.12)"
+        },
+        {
+          "name": "--fd-warning-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-warning-text",
+          "defaultValue": "#92400e"
+        },
+        {
+          "name": "--fd-danger",
+          "defaultValue": "#dc2626"
+        },
+        {
+          "name": "--fd-danger-hover",
+          "defaultValue": "#b91c1c"
+        },
+        {
+          "name": "--fd-danger-active",
+          "defaultValue": "#991b1b"
+        },
+        {
+          "name": "--fd-danger-soft",
+          "defaultValue": "rgba(220, 38, 38, 0.12)"
+        },
+        {
+          "name": "--fd-danger-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-danger-text",
+          "defaultValue": "#b91c1c"
+        },
+        {
+          "name": "--fd-info",
+          "defaultValue": "#0369a1"
+        },
+        {
+          "name": "--fd-info-soft",
+          "defaultValue": "rgba(3, 105, 161, 0.12)"
+        },
+        {
+          "name": "--fd-info-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-info-text",
+          "defaultValue": "#075985"
+        }
+      ],
+      "radius": [
+        {
+          "name": "--fd-radius-xs",
+          "defaultValue": "3px"
+        },
+        {
+          "name": "--fd-radius-sm",
+          "defaultValue": "5px"
+        },
+        {
+          "name": "--fd-radius-md",
+          "defaultValue": "6px"
+        },
+        {
+          "name": "--fd-radius-lg",
+          "defaultValue": "10px"
+        }
+      ],
+      "control": [
+        {
+          "name": "--fd-control-height-sm",
+          "defaultValue": "24px"
+        },
+        {
+          "name": "--fd-control-height",
+          "defaultValue": "28px"
+        },
+        {
+          "name": "--fd-control-height-lg",
+          "defaultValue": "32px"
+        },
+        {
+          "name": "--fd-control-px",
+          "defaultValue": "10px"
+        }
+      ],
+      "shell": [
+        {
+          "name": "--fd-sidebar-bg",
+          "defaultValue": "#20222A"
+        },
+        {
+          "name": "--fd-sidebar-submenu-bg",
+          "defaultValue": "rgba(0, 0, 0, 0.20)"
+        },
+        {
+          "name": "--fd-sidebar-text",
+          "defaultValue": "rgba(255, 255, 255, 0.82)"
+        },
+        {
+          "name": "--fd-sidebar-text-strong",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-sidebar-muted",
+          "defaultValue": "rgba(219, 229, 243, 0.62)"
+        },
+        {
+          "name": "--fd-sidebar-border",
+          "defaultValue": "rgba(255, 255, 255, 0.08)"
+        },
+        {
+          "name": "--fd-sidebar-divider",
+          "defaultValue": "rgba(0, 0, 0, 0.25)"
+        },
+        {
+          "name": "--fd-sidebar-hover",
+          "defaultValue": "rgba(255, 255, 255, 0.07)"
+        },
+        {
+          "name": "--fd-sidebar-active-bg",
+          "defaultValue": "var(--fd-primary)"
+        },
+        {
+          "name": "--fd-sidebar-active-text",
+          "defaultValue": "var(--fd-primary-foreground)"
+        },
+        {
+          "name": "--fd-sidebar-active-indicator",
+          "defaultValue": "#78b4ff"
+        },
+        {
+          "name": "--fd-sidebar-input-bg",
+          "defaultValue": "rgba(255, 255, 255, 0.08)"
+        },
+        {
+          "name": "--fd-sidebar-input-border",
+          "defaultValue": "rgba(255, 255, 255, 0.14)"
+        },
+        {
+          "name": "--fd-sidebar-pin-accent",
+          "defaultValue": "#5fb878"
+        },
+        {
+          "name": "--fd-topbar-bg",
+          "defaultValue": "var(--fd-bg-surface)"
+        },
+        {
+          "name": "--fd-tab-bg",
+          "defaultValue": "#f7f9fc"
+        },
+        {
+          "name": "--fd-tab-hover-bg",
+          "defaultValue": "#edf2f7"
+        },
+        {
+          "name": "--fd-tab-text",
+          "defaultValue": "#455468"
+        },
+        {
+          "name": "--fd-table-header-bg",
+          "defaultValue": "#f7f9fc"
+        },
+        {
+          "name": "--fd-table-header-text",
+          "defaultValue": "#1f2d3d"
+        },
+        {
+          "name": "--fd-table-text",
+          "defaultValue": "var(--fd-text-secondary)"
+        },
+        {
+          "name": "--fd-table-hover-bg",
+          "defaultValue": "#eef4ff"
+        },
+        {
+          "name": "--fd-table-stripe-bg",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-table-row-height",
+          "defaultValue": "32px"
+        }
+      ],
+      "typographyAndMotion": [
+        {
+          "name": "--fd-font-sans",
+          "defaultValue": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif"
+        },
+        {
+          "name": "--fd-font-mono",
+          "defaultValue": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"
+        },
+        {
+          "name": "--fd-motion-duration",
+          "defaultValue": "180ms"
+        },
+        {
+          "name": "--fd-motion-ease",
+          "defaultValue": "cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        {
+          "name": "--fd-font-size-xs",
+          "defaultValue": "13px"
+        },
+        {
+          "name": "--fd-font-size-sm",
+          "defaultValue": "13px"
+        },
+        {
+          "name": "--fd-font-size-md",
+          "defaultValue": "13px"
+        }
+      ],
+      "shadow": [
+        {
+          "name": "--fd-shadow-sm",
+          "defaultValue": "0 1px 2px rgba(15, 23, 42, 0.05)"
+        },
+        {
+          "name": "--fd-shadow-md",
+          "defaultValue": "0 8px 24px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06)"
+        },
+        {
+          "name": "--fd-shadow-popover",
+          "defaultValue": "0 10px 28px -4px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06)"
+        },
+        {
+          "name": "--fd-shadow-dialog",
+          "defaultValue": "0 22px 54px -12px rgba(15, 23, 42, 0.26)"
+        }
+      ],
+      "zIndex": [
+        {
+          "name": "--fd-z-sticky",
+          "defaultValue": "20"
+        },
+        {
+          "name": "--fd-z-dropdown",
+          "defaultValue": "2100"
+        },
+        {
+          "name": "--fd-z-popover",
+          "defaultValue": "2200"
+        },
+        {
+          "name": "--fd-z-modal",
+          "defaultValue": "2300"
+        },
+        {
+          "name": "--fd-z-confirm",
+          "defaultValue": "2400"
+        },
+        {
+          "name": "--fd-z-tooltip",
+          "defaultValue": "2500"
+        },
+        {
+          "name": "--fd-z-toast",
+          "defaultValue": "2600"
+        }
+      ]
+    }
+  }
+}

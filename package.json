@@ -31,7 +31,10 @@
     "dist",
     "README.md",
     "README.en.md",
-    "LICENSE"
+    "LICENSE",
+    "AGENTS.md",
+    "llms.txt",
+    "ai-manifest.json"
   ],
   "main": "./dist/deckcore-grid.umd.cjs",
   "module": "./dist/deckcore-grid.es.js",
@@ -43,7 +46,9 @@
       "import": "./dist/deckcore-grid.es.js",
       "require": "./dist/deckcore-grid.umd.cjs"
     },
-    "./style.css": "./dist/deckcore-grid.css"
+    "./style.css": "./dist/deckcore-grid.css",
+    "./llms.txt": "./llms.txt",
+    "./ai-manifest.json": "./ai-manifest.json"
   },
   "sideEffects": [
     "./dist/deckcore-grid.css"
@@ -61,7 +66,7 @@
   "peerDependencies": {
     "vue": "^3.5.0",
     "reka-ui": "^2.12.0",
-    "lucide-vue-next": "^1.0.0",
+    "@lucide/vue": "^1.87.0",
     "@tanstack/vue-virtual": "^3.13.0",
     "codemirror": "^6.0.0",
     "@codemirror/state": "^6.0.0",
@@ -85,7 +90,7 @@
     "@tanstack/vue-virtual": "^3.13.18",
     "@vitejs/plugin-vue": "^6.0.4",
     "codemirror": "^6.0.2",
-    "lucide-vue-next": "^1.0.0",
+    "@lucide/vue": "^1.87.0",
     "reka-ui": "^2.12.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",

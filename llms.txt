@@ -1,0 +1,55 @@
+# @plinth-lab/deckcore-grid
+
+> High-density Vue 3 Excel-grade 100k-row Virtual Grid, Multi-Column TypedArray Sorter & 100k-Item Virtual Selectors (MIT License).
+
+## Installation
+
+```bash
+npm install @plinth-lab/deckcore-grid vue reka-ui @lucide/vue @tanstack/vue-virtual
+```
+
+```ts
+import '@plinth-lab/deckcore-grid/style.css'
+import { ExcelPreviewGrid, FdDataGrid, FdVirtualSelect, FdVirtualTreeSelect, sortReportRowsMulti, configureExcelRuntimeLoader, applyDeckCoreTheme } from '@plinth-lab/deckcore-grid'
+configureExcelRuntimeLoader({ loader: () => import('xlsx') })
+```
+
+## Components (4)
+
+### ExcelPreviewGrid
+- Description: 类 Excel 高密度双向虚拟滚动网格，支持 3 万~10 万行预览、多列排序、列筛选、图钉冻结、拖拽选区统计与 SheetJS 导出。
+- Props (7): `columns*: readonly string[]`, `rows*: readonly (readonly unknown[])[]`, `totalRows: number`, `truncated: boolean`, `exportFilename: string`, `downloadOriginal: () => void | Promise<void>`, `filterPortalTo: string | HTMLElement`
+- Slots: `row-count`
+
+### FdDataGrid
+- Description: 高密度企业数据网格，支持虚拟行渲染、左右粘性固定列、表头拖拽调宽、多列排序与汇总行。
+- Props (11): `columns*: FdDataGridColumn[]`, `data*: Array<Record<string, unknown>>`, `fixedData: Array<Record<string, unknown>>`, `rowKey: string | ((row: Record<string, unknown>, index: number) => string | number)`, `rowHeight: number`, `headerHeight: number`, `estimatedRowHeight: number`, `loading: boolean`, `rowClass: (params: { rowData: Record<string, unknown>; rowIndex: number }) => string`, `rowEventHandlers: Record<string, (params: { rowData: Record<string, unknown>; rowIndex: number; event: Event }) => void>`, `emptyText: string`
+- Emits: `scroll`
+- Slots: `empty`
+
+### FdVirtualSelect
+- Description: 十万级虚拟滚动下拉选择器，支持单/多选、标签折叠、远程搜索与自定义过滤。
+- Props (22): `modelValue: unknown`, `options: FdVirtualSelectOption[]`, `multiple: boolean`, `clearable: boolean`, `filterable: boolean`, `filterMethod: (query: string) => void`, `remote: boolean`, `remoteMethod: (query: string) => void`, `loading: boolean`, `collapseTags: boolean`, `maxCollapseTags: number`, `allowCreate: boolean`, `itemHeight: number`, `disabled: boolean`, `placeholder: string`, `emptyText: string`, `size: 'sm' | 'md'`, `popperClass: string`, `popperStyle: string | CSSProperties`, `id: string`, `name: string`, `to: string | HTMLElement`
+- Emits: `update:modelValue`, `change`, `visible-change`, `clear`
+- Slots: `tag`, `header`, `default`
+
+### FdVirtualTreeSelect
+- Description: 十万级虚拟滚动树形选择器，支持三级分组、三态勾选、懒展开与标签折叠。
+- Props (23): `modelValue: unknown`, `data: ReadonlyArray<any>`, `props: FdTreePropsMap | Record<string, unknown> | any`, `nodeKey: string`, `multiple: boolean`, `showCheckbox: boolean`, `checkStrictly: boolean`, `clearable: boolean`, `filterable: boolean`, `collapseTags: boolean`, `maxCollapseTags: number`, `defaultExpandAll: boolean`, `defaultExpandedKeys: ReadonlyArray<string | number>`, `disabled: boolean`, `placeholder: string`, `emptyText: string`, `itemHeight: number`, `size: 'sm' | 'md'`, `popperClass: string`, `popperStyle: string | CSSProperties`, `id: string`, `name: string`, `to: string | HTMLElement`
+- Emits: `update:modelValue`, `change`, `visible-change`, `clear`
+- Slots: `tag`, `header`, `default`
+
+## Sorting, SheetJS Loader & Theme APIs
+
+- **sorting**: `sortExcelIndices`, `createExcelSortKeyCache`, `createReportRowSortPlan`, `createMultiReportRowSortPlan`, `sortReportRows`, `sortReportRowsMulti`, `compareReportRows`, `prepareReportSortKey` | Types: ExcelSortRule, ReportSortRule, ResolvedReportSortRule, PreparedReportSortKey
+- **excelLoader**: `configureExcelRuntimeLoader`, `loadExcelRuntime` | Types: ExcelRuntime, ExcelRuntimeSheet, ExcelRuntimeWorkbook, ExcelRuntimeLoader, ExcelRuntimeLoaderConfig
+- **theme**: `applyFlowDeskTheme`, `applyDeckCoreTheme`, `getFlowDeskThemeState`, `getFlowDeskContainerThemeState`, `registerThemePreset`, `unregisterThemePreset`, `listThemePresets`, `themePresets` | Types: FlowDeskThemeConfig, DeckCoreThemeConfig, FlowDeskThemePreset, DeckCoreThemePreset, DeckCoreThemePresetDefinition
+
+## Built-in Theme Presets (14)
+
+`light` (light), `slate-pro` (light), `warm-ivory` (light), `mint-breeze` (light), `aurora-glass` (light), `crystal-mist` (light), `robin-feather` (light), `dark` (dark), `midnight-indigo` (dark), `obsidian-gold` (dark), `nord-frost` (dark), `neon-glass` (dark), `velvet-aurora` (dark), `robin-night` (dark)
+
+## Structured Metadata
+
+- Machine-readable manifest: `./ai-manifest.json`
+- Full documentation: https://plinth-lab.com/llms.txt
